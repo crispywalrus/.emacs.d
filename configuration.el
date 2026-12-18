@@ -385,7 +385,14 @@
   (moody-replace-mode-line-buffer-identification)
   (moody-replace-vc-mode))
 
-(use-package gptel)
+
+(load (expand-file-name "agentium" user-emacs-directory))
+
+(use-package trust-manager
+  :config
+  (trust-manager-mode 1))
+
+(use-package emureader)
 
 (use-package ob-gptel
   :vc (:url "https://github.com/jwiegley/ob-gptel")
