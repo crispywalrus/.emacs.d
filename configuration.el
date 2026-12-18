@@ -385,34 +385,13 @@
   (moody-replace-mode-line-buffer-identification)
   (moody-replace-vc-mode))
 
-(use-package gptel)
 
-(use-package ob-gptel
-  :vc (:url "https://github.com/jwiegley/ob-gptel")
-  :ensure t
-  :after gptel
-  :config
-  (setq gptel-backend 
-        (gptel-make-openai "oMLX"
-          :host "localhost:8000"
-          :protocol "http"
-          :stream t
-          :key "oMLX"                         ; oMLX ignores this locally or uses your set API key
-          :models '(qwen3-coder:1.5b-base qwen3-coder-next:latest))))
-
-;; Enable inline completion using the fast 1.5B base model
-(use-package gptel-autocomplete
-  :vc (:url "https://github.com/JDNdeveloper/gptel-autocomplete")
-  :after gptel
-  :demand t
-  :bind (:map gptel-autocomplete-mode-map
-              ("C-<tab>" . gptel-accept-completion)
-              ("M-<tab>" . gptel-accept-word))
-  :config
-  (setq gptel-autocomplete-model "qwen3-coder:1.5b-base"))
+(load (expand-file-name "agentium" user-emacs-directory))
 
 (use-package trust-manager
   :config
   (trust-manager-mode 1))
+
+(use-package emureader)
 
 ;;; configuration.el ends here
